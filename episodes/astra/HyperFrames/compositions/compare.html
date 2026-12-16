@@ -1,0 +1,9 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#070b15;color:#f4f8ff;font-family:Arial,sans-serif}#root{background:transparent}#labels{position:absolute;top:147px;left:0;width:100%;display:flex;justify-content:space-around;font-size:48px;font-weight:bold}#labels span+span{color:#87fadc}#indicator{position:absolute;top:853px;left:0;width:100%;text-align:center;font-size:40px;color:white}</style>
+<div id="root" data-composition-id="compare" data-width="1920" data-height="1080" data-duration="10">
+<div id="labels"><span data-var-text="original">原速　7.4 秒停稳</span><span data-var-text="delayed">晚两秒　9.4 秒停稳</span></div><div id="indicator">同一时刻，看右边的白色布袋</div>
+</div>
+<script>
+(()=>{const tl=gsap.timeline({paused:true});
+tl.fromTo("#indicator",{y:23,opacity:0},{y:0,opacity:1,duration:.48},3.9);
+tl.to({},{duration:.01},9.99);window.__timelines=window.__timelines||{};window.__timelines["compare"]=tl;})();
+</script></template>

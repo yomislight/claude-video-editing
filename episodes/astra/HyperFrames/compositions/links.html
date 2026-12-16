@@ -1,0 +1,42 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#070b15;color:#f4f8ff;font-family:Arial,sans-serif}
+#space{position:absolute;inset:0;perspective:2300px;background:radial-gradient(ellipse at center,#182338,#070913 76%)}
+#deck{position:absolute;inset:0;transform-style:preserve-3d}
+#mesh{position:absolute;inset:-80%;background-image:linear-gradient(#799fda29 1.6px,transparent 1.6px),linear-gradient(90deg,#799fda29 1.6px,transparent 1.6px);background-size:89px 89px;mask-image:radial-gradient(ellipse,black 10%,transparent 45%)}
+.tile,#core{position:absolute;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:30px}
+#core{width:532px;height:276px;left:694px;top:480px;gap:33px;background:linear-gradient(150deg,#243553,#111623 65%);border:3px solid #aff0ff;box-shadow:inset 0 0 22px #5a97f5,0 5px 0 #5788d6,0 18px 0 #091626,0 22px 0 #376ab0,0 24px 85px #306eddac;transform:translateZ(55px)}
+#core img{width:135px;filter:invert(1) drop-shadow(0 0 18px #9ed7ff)}
+#core strong{display:block;letter-spacing:-4px;font-size:100px;line-height:1}
+#core small{font-weight:bold;font-size:38px;letter-spacing:5px}
+.tile{width:320px;height:256px;flex-direction:column;background:linear-gradient(160deg,#fff,#e5ebf4);color:#111827;box-shadow:0 8px #acbdcf,0 16px #6f8098,0 30px 40px #0009,0 16px 60px #76b9ff55;font-size:50px;font-weight:700;letter-spacing:-1px;gap:16px}
+.tile0{left:211px;top:490px}.tile1{left:800px;top:43px}.tile2{left:1389px;top:490px}
+.tile img{width:94px}.tile strong{font:700 88px/94px monospace}
+.tile b{display:inline-block;border-radius:100%;width:15px;height:15px;background:#07cf98;box-shadow:0 0 22px #06ebab;margin:0 14px 8px 0}
+.wire{position:absolute;top:616px;height:5px;width:214px;background:#2b4267;transform:translateZ(30px);transform-origin:left}
+.wire0{left:702px;transform:translateZ(30px) rotate(180deg)}
+.wire1{left:960px;top:490px;transform:translateZ(30px) rotate(-90deg)}
+.wire2{left:1210px}
+.wire div{background:#aceaff;width:100%;height:100%;transform-origin:left;box-shadow:0 0 10px #62afff,0 0 22px #4376ff}
+.wire i{position:absolute;left:0;top:-4px;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 0 14px 7px #77c5ff}
+</style>
+<div id="root" data-composition-id="links" data-width="1920" data-height="1080" data-duration="8">
+<div id="space"><div id="deck"><div id="mesh"></div><div class="wire wire0"><div id="beam0"></div><i id="spark0"></i></div><div class="tile tile0" id="tile0"><img src="assets/mark.svg" alt=""><div><b id="led0"></b><span data-var-text="link0">ChatGPT</span></div></div>
+<div class="wire wire1"><div id="beam1"></div><i id="spark1"></i></div><div class="tile tile1" id="tile1"><img src="assets/mark.svg" alt=""><div><b id="led1"></b><span data-var-text="link1">Codex</span></div></div>
+<div class="wire wire2"><div id="beam2"></div><i id="spark2"></i></div><div class="tile tile2" id="tile2"><strong>{ }</strong><div><b id="led2"></b><span data-var-text="link2">API</span></div></div>
+<div id="core"><img src="assets/mark.svg" alt=""><div><small data-var-text="version">GPT-6.3</small><strong data-var-text="model">Astra</strong></div></div></div></div>
+</div>
+<script>
+(()=>{const tl=gsap.timeline({paused:true});
+
+tl.fromTo("#deck",{rotationX:49,rotationZ:-11,z:1030,y:-48},{rotationX:32,rotationZ:2,z:0,y:0,ease:"power2.inOut",duration:2.7},0);
+tl.to("#deck",{rotationX:29,rotationZ:0,z:55,duration:4.6,ease:"sine.inOut"},2.7);
+[2.33,3.68,5.03].forEach((beat,i)=>{
+ tl.fromTo("#tile"+i,{opacity:0,z:-15},{opacity:1,z:36,duration:.74,ease:"power2.out"},1.15+i*.14);
+ tl.fromTo("#beam"+i,{scaleX:0},{scaleX:1,duration:.48,ease:"sine.inOut"},beat-.48);
+ tl.fromTo("#spark"+i,{opacity:0,x:0},{opacity:1,x:186,duration:.48,ease:"sine.inOut"},beat-.48);
+ tl.to("#spark"+i,{opacity:0,duration:.12},beat);
+ tl.fromTo("#led"+i,{opacity:0},{opacity:1,duration:.12},beat-.04);
+ tl.to("#tile"+i,{z:65,duration:.32,ease:"power2.out"},beat-.08);
+ tl.to("#tile"+i,{z:40,duration:.67,ease:"sine.inOut"},beat+.28);
+});
+tl.to({},{duration:.01},7.99);window.__timelines=window.__timelines||{};window.__timelines["links"]=tl;})();
+</script></template>

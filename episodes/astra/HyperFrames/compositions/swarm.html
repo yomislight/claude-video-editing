@@ -1,0 +1,29 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#070b15;color:#f4f8ff;font-family:Arial,sans-serif}
+#board{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#162b43,transparent 74%),#070e19;padding:128px 165px}
+#board header{font-size:38px;letter-spacing:5px;color:#77ebdd;font-weight:bold}
+#board h1{font-size:82px;margin:38px 0 94px;letter-spacing:-2px}
+.row{height:112px;display:flex;align-items:center;font-size:40px;font-weight:bold;margin-top:30px}
+.lane{position:relative;width:1220px;background:#233448;border-radius:14px;height:74px;margin-left:auto}
+.bar{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#378df2,#83c6ff);border-radius:14px;transform-origin:left}
+#bar1{width:36.207%}#bar2{left:8.621%;width:91.379%;background:linear-gradient(90deg,#34c39d,#82f6d1)}
+#focus{position:absolute;left:640px;top:378px;width:336px;height:306px;border:3px solid #c6ffe6;background:#8cffe31a;border-radius:19px;box-shadow:0 0 44px #69ffed25}
+#stat{color:#84f8da;font-size:88px;margin-top:90px;font-weight:700}
+#board footer{font-size:29px;letter-spacing:1px;color:#b4c8dc;margin-top:14px}
+</style>
+<div id="root" data-composition-id="swarm" data-width="1920" data-height="1080" data-duration="10">
+<div id="board"><header>YOMI　/　AGENTS</header><h1 data-var-text="agentsTitle">两个任务，同时跑了多久？</h1>
+<div class="row"><span data-var-text="jobA">3D 模型细节</span><div class="lane"><div class="bar" id="bar1"></div></div></div>
+<div class="row"><span data-var-text="jobB">网页设计</span><div class="lane"><div class="bar" id="bar2"></div></div></div>
+<div id="focus"></div><div id="stat" data-var-text="overlap">重叠 32 秒</div><footer>16:10:00　—　16:10:32</footer></div>
+</div>
+<script>
+(()=>{const tl=gsap.timeline({paused:true});
+
+tl.fromTo("#board h1",{opacity:0,y:44},{opacity:1,y:0,duration:.64},.12);
+tl.fromTo("#bar1",{scaleX:0},{scaleX:1,duration:1.89,ease:"none"},1.1);
+tl.fromTo("#bar2",{scaleX:0},{scaleX:1,duration:4.77,ease:"none"},1.55);
+tl.fromTo("#focus",{opacity:0,scale:1.1},{opacity:1,scale:1,duration:.55},6.35);
+tl.fromTo("#stat, #board footer",{opacity:0,y:24},{opacity:1,y:0,duration:.5,stagger:.14},6.58);
+
+tl.to({},{duration:.01},9.99);window.__timelines=window.__timelines||{};window.__timelines["swarm"]=tl;})();
+</script></template>

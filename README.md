@@ -1,10 +1,26 @@
-# Claude 影片剪輯系統
+# Yomi 影片剪輯流程
 
-用 Claude Code 剪輯口播長影片的完整工作流程與規範。除了 Claude 會員，其餘工具全部免費。
+用 Codex 或 Claude Code 整理口播、錄屏和字幕，在 HyperFrames 編排時間線。這次新增 Blender 3D 動畫實作，讓你可以從現成的鏡頭開始剪。
+
+## 本期更新 · GPT-6.3 Astra × Codex × Blender × HyperFrames
+
+**[下載完整資料包（ZIP）](https://github.com/yomislight/claude-video-editing/releases/download/astra-hyperframes-v1/Yomi-Codex-Blender.zip)**　·　[操作步驟與可直接用的提示詞](episodes/astra/README.md)
+
+解壓後用 Codex 打開整個資料夾。第一次練習可以直接貼這句話。
+
+> 請先讀 skills/yomi-hyperframes/SKILL.md，在 HyperFrames 目錄啟動本機預覽。把時間線拉到第 8 秒，帶我改三張卡片的出場時間。再看第 45 秒的進站鏡頭，只換這十秒，讓後面的開門時間保持不變。
+
+- [口播剪輯 Skill](skills/yomi-hyperframes/SKILL.md)　先對稿、保留操作結果，再接圖文和音效。104 秒的練習時間線可以直接打開編輯。
+- [Blender 動畫 Skill](skills/yomi-blender/SKILL.md)　六個工程含貼圖。試著讓列車晚兩秒停穩，行人的動作保持原來的時間。
+- [延後列車腳本](episodes/astra/Blender/delay_train.py)　從 train-A 建立練習副本，再用 train-B 對照。資料包還附有不必重新渲染的鏡頭和獨立聲軌。
+
+請用上面的完整資料包跟做。GitHub 綠色 Code 按鈕下載的原始碼不含大型素材。軟體、AI 訂閱及硬體需求依你使用的環境而定。
+
+## 原有 Claude Code 教程
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-workflow-5EEAD4) ![HyperFrames](https://img.shields.io/badge/HyperFrames-composition-6366F1) ![FFmpeg](https://img.shields.io/badge/FFmpeg-render-007808) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
-這個倉庫整理了兩支影片的真實製作過程：
+原有教學記錄了這兩支影片的製作過程：
 
 - **Claude 剪輯教程**：7 分鐘的教學影片。12:53 的原始口播粗剪成 7:02，共 182 刀，再加上字幕、動畫、截圖、配樂與音效。
 - **幣安 63 億被盜拆解**：16:40 的新聞事件長片，有精彩預告、片頭、新聞錄屏、X 推文證據和攻擊鏈圖，並寫好詳情頁、章節和封面。
@@ -13,6 +29,9 @@
 
 ```text
 .
+├── episodes/astra/            本期教學、HyperFrames 時間線和列車調整腳本
+├── skills/yomi-hyperframes/   口播、錄屏和動畫剪輯
+├── skills/yomi-blender/       3D 鏡頭製作和替換
 ├── skills/video-edit-rules/   可直接交給 Claude 的剪輯規範（Skill）
 │   ├── SKILL.md               規範與完整流程（版本 A 新聞片、版本 B 教程片）
 │   ├── assets/style.css       視覺樣式
@@ -31,7 +50,7 @@
 └── docs/                      腳本、拍攝清單、B-roll 清單、剪輯單
 ```
 
-## 快速開始
+## Claude Code 快速開始
 
 1. 安裝 [Claude Code](https://claude.com/product/claude-code)、[FFmpeg](https://ffmpeg.org/)、[whisper.cpp](https://github.com/ggml-org/whisper.cpp) 與 [HyperFrames](https://github.com/heygen-com/hyperframes)。
 2. 把 `skills/video-edit-rules`（和要做新聞事件長片時的 `skills/news-event-longform`）複製到 `~/.claude/skills/`。
@@ -95,7 +114,7 @@ flowchart LR
 
 ## 未收錄的內容
 
-下列內容因版權或檔案大小未放入此倉庫：
+下列內容未納入 Git 原始碼。本期自製動畫及練習素材另見完整資料包：
 
 - 原始影片、錄屏、新聞片段與成片
 - 字型（汉仪节奏黑等商業字型請自行取得授權）

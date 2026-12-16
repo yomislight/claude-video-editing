@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables='[{"id": "model", "type": "string", "label": "model", "default": "Astra"}, {"id": "version", "type": "string", "label": "version", "default": "GPT-6.3"}, {"id": "link0", "type": "string", "label": "link0", "default": "ChatGPT"}, {"id": "link1", "type": "string", "label": "link1", "default": "Codex"}, {"id": "link2", "type": "string", "label": "link2", "default": "API"}, {"id": "agentsTitle", "type": "string", "label": "agentsTitle", "default": "两个任务，同时跑了多久？"}, {"id": "jobA", "type": "string", "label": "jobA", "default": "3D 模型细节"}, {"id": "jobB", "type": "string", "label": "jobB", "default": "网页设计"}, {"id": "overlap", "type": "string", "label": "overlap", "default": "重叠 32 秒"}, {"id": "original", "type": "string", "label": "original", "default": "原速　7.4 秒停稳"}, {"id": "delayed", "type": "string", "label": "delayed", "default": "晚两秒　9.4 秒停稳"}, {"id": "costTitle", "type": "string", "label": "costTitle", "default": "真人口播试剪"}, {"id": "bill", "type": "string", "label": "bill", "default": "$2.01"}]'>
+<head><meta charset="utf-8"><title>Yomi · Astra 剪辑练习</title>
+<script src="assets/gsap.min.js"></script>
+<style>*{margin:0;box-sizing:border-box}html,body,#film{width:1920px;height:1080px;overflow:hidden;background:#070b15}
+#film{position:relative}#film>video,#film>div{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#film>div{z-index:2}</style></head>
+<body><div id="film" data-composition-id="main" data-start="0" data-duration="104" data-width="1920" data-height="1080">
+<video class="clip" muted playsinline id="title" data-start="0" data-duration="8" data-media-start="0" data-track-index="0" src="assets/title.mp4" style=""></video>
+<audio class="clip" id="sfx-title" src="assets/title.wav" data-start="0" data-duration="8" data-volume="1" data-media-start="0" data-track-index="4"></audio>
+<div id="links" class="clip" data-track-kind="graphics" data-composition-id="links" data-composition-src="compositions/links.html" data-start="8" data-duration="8" data-width="1920" data-height="1080" data-track-index="1"></div>
+<audio class="clip" id="sfx-links" src="assets/links.wav" data-start="8" data-duration="8" data-volume="1" data-media-start="0" data-track-index="4"></audio>
+<video class="clip" muted playsinline id="strike" data-start="16" data-duration="4.5" data-media-start="0" data-track-index="0" src="assets/tennis.mp4" style=""></video>
+<video class="clip" muted playsinline id="trajectory" data-start="20.5" data-duration="5" data-media-start="4.5" data-track-index="0" src="assets/tennis.mp4" style=""></video>
+<video class="clip" muted playsinline id="landing" data-start="25.5" data-duration="4.5" data-media-start="9.5" data-track-index="0" src="assets/tennis.mp4" style=""></video>
+<audio class="clip" id="sfx-tennis" src="assets/tennis.wav" data-start="16" data-duration="14" data-volume="1" data-media-start="0" data-track-index="4"></audio>
+<div id="swarm" class="clip" data-track-kind="graphics" data-composition-id="swarm" data-composition-src="compositions/swarm.html" data-start="30" data-duration="10" data-width="1920" data-height="1080" data-track-index="1"></div>
+<audio class="clip" id="sfx-agents" src="assets/agents.wav" data-start="30" data-duration="10" data-volume="0.55" data-media-start="0" data-track-index="4"></audio>
+<video class="clip" muted playsinline id="overhead" data-start="40" data-duration="5" data-media-start="0" data-track-index="0" src="assets/overhead.mp4" style=""></video>
+<video class="clip" muted playsinline id="arrival" data-start="45" data-duration="10" data-media-start="0" data-track-index="0" src="assets/train-B.mp4" style=""></video>
+<video class="clip" muted playsinline id="boarding" data-start="55" data-duration="4.5" data-media-start="0" data-track-index="0" src="assets/boarding.mp4" style=""></video>
+<video class="clip" muted playsinline id="shinjuku" data-start="59.5" data-duration="4" data-media-start="0" data-track-index="0" src="assets/shinjuku.mp4" style=""></video>
+<video class="clip" muted playsinline id="window-view" data-start="63.5" data-duration="11.5" data-media-start="0" data-track-index="0" src="assets/window.mp4" style=""></video>
+<video class="clip" muted playsinline id="yoyogi" data-start="75" data-duration="6" data-media-start="0" data-track-index="0" src="assets/yoyogi.mp4" style=""></video>
+<audio class="clip" id="sfx-arrival" src="assets/arrival.wav" data-start="45" data-duration="10" data-volume="1" data-media-start="0" data-track-index="4"></audio>
+<audio class="clip" id="sfx-ride" src="assets/ride.wav" data-start="55" data-duration="26" data-volume="1" data-media-start="10" data-track-index="4"></audio>
+<video class="clip" muted playsinline id="platform" data-start="81" data-duration="3" data-media-start="0" data-track-index="0" src="assets/platform.mp4" style=""></video>
+<video class="clip" muted playsinline id="compare-A" data-start="84" data-duration="10" data-media-start="0" data-track-index="0" src="assets/train-A.mp4" style="width:960px;height:540px;top:270px;left:0px;"></video>
+<video class="clip" muted playsinline id="compare-B" data-start="84" data-duration="10" data-media-start="0" data-track-index="1" src="assets/train-B.mp4" style="width:960px;height:540px;top:270px;left:960px;"></video>
+<div id="compare" class="clip" data-track-kind="graphics" data-composition-id="compare" data-composition-src="compositions/compare.html" data-start="84" data-duration="10" data-width="1920" data-height="1080" data-track-index="2"></div>
+<div id="cost" class="clip" data-track-kind="graphics" data-composition-id="cost" data-composition-src="compositions/cost.html" data-start="94" data-duration="10" data-width="1920" data-height="1080" data-track-index="1"></div>
+<audio class="clip" id="sfx-price" src="assets/price.wav" data-start="94" data-duration="10" data-volume="0.55" data-media-start="0" data-track-index="4"></audio>
+</div><script>window.__timelines=window.__timelines||{};window.__timelines.main=gsap.timeline({paused:true});</script></body></html>
