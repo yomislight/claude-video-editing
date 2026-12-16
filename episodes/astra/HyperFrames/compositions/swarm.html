@@ -1,4 +1,4 @@
-<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#070b15;color:#f4f8ff;font-family:Arial,sans-serif}
+<template><style>#root{perspective:1700px;position:absolute;inset:0;overflow:hidden;background:#070b15;color:#f4f8ff;font-family:Arial,sans-serif}
 #board{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#162b43,transparent 74%),#070e19;padding:128px 165px}
 #board header{font-size:38px;letter-spacing:5px;color:#77ebdd;font-weight:bold}
 #board h1{font-size:82px;margin:38px 0 94px;letter-spacing:-2px}
@@ -6,20 +6,39 @@
 .lane{position:relative;width:1220px;background:#233448;border-radius:14px;height:74px;margin-left:auto}
 .bar{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#378df2,#83c6ff);border-radius:14px;transform-origin:left}
 #bar1{width:36.207%}#bar2{left:8.621%;width:91.379%;background:linear-gradient(90deg,#34c39d,#82f6d1)}
-#focus{position:absolute;left:640px;top:378px;width:336px;height:306px;border:3px solid #c6ffe6;background:#8cffe31a;border-radius:19px;box-shadow:0 0 44px #69ffed25}
+#focus{position:absolute;left:640px;top:408px;width:336px;height:255px;border:3px solid #c6ffe6;background:#8cffe31a;border-radius:19px;box-shadow:0 0 44px #69ffed25}
 #stat{color:#84f8da;font-size:88px;margin-top:90px;font-weight:700}
 #board footer{font-size:29px;letter-spacing:1px;color:#b4c8dc;margin-top:14px}
+#board{background:none;transform-style:preserve-3d}
+#root{background:radial-gradient(ellipse at 56% 38%,#132945,#050912 82%)}
+#ruler{position:absolute;left:535px;top:375px;width:1220px;height:302px;border-block:1px solid #a3deff3a;background:repeating-linear-gradient(90deg,#84b4dc30 0 2px,transparent 2px 52.5862px)}
+#sweep{position:absolute;top:375px;left:534px;width:3px;height:302px;background:#cbf7ff;box-shadow:0 0 18px 3px #8ecbffa8}
+#sweep:before{content:"";position:absolute;top:-6px;left:-5px;width:13px;height:13px;transform:rotate(45deg);background:white}
+#bar1,#bar2{box-shadow:0 4px 0 #236892,0 12px 43px #4698fa38}
+#bar2{box-shadow:0 4px 0 #2e907d,0 12px 43px #40edc338}
+#focus{background:repeating-linear-gradient(120deg,#ccfff510 0 9px,#ccfff522 9px 12px)}
+#bracket{position:absolute;left:640px;top:680px;width:336px;height:22px;border:3px solid #8affdb;border-top:0;border-radius:0 0 9px 9px}
+#dots{position:absolute;inset:-65%;background:radial-gradient(circle,#5580b54d 1.6px,transparent 2px) 0 0/44px 44px;transform:translateZ(-180px)}
 </style>
 <div id="root" data-composition-id="swarm" data-width="1920" data-height="1080" data-duration="10">
-<div id="board"><header>YOMI　/　AGENTS</header><h1 data-var-text="agentsTitle">两个任务，同时跑了多久？</h1>
-<div class="row"><span data-var-text="jobA">3D 模型细节</span><div class="lane"><div class="bar" id="bar1"></div></div></div>
+<div id="board"><div id="dots"></div><header>YOMI　/　AGENTS</header><h1 data-var-text="agentsTitle">两个任务，同时跑了多久？</h1>
+<div id="ruler"></div><div class="row"><span data-var-text="jobA">3D 模型细节</span><div class="lane"><div class="bar" id="bar1"></div></div></div>
 <div class="row"><span data-var-text="jobB">网页设计</span><div class="lane"><div class="bar" id="bar2"></div></div></div>
-<div id="focus"></div><div id="stat" data-var-text="overlap">重叠 32 秒</div><footer>16:10:00　—　16:10:32</footer></div>
+<div id="sweep"></div><div id="bracket"></div><div id="focus"></div><div id="stat" data-var-text="overlap">重叠 32 秒</div><footer>16:10:00　—　16:10:32</footer></div>
 </div>
 <script>
 (()=>{const tl=gsap.timeline({paused:true});
 
-tl.fromTo("#board h1",{opacity:0,y:44},{opacity:1,y:0,duration:.64},.12);
+// Both tasks use a common 116-second ruler.
+tl.fromTo("#board",{z:380,rotationX:47,rotationY:12,rotationZ:-6,x:155,y:-25},{z:0,rotationX:0,rotationY:0,rotationZ:0,x:0,y:0,duration:1.52,ease:"power2.out"},0);
+tl.to("#board",{scale:1.05,x:-32,y:-8,duration:3.76,ease:"sine.inOut"},1.86);
+tl.to("#board",{scale:1.10,x:45,y:-24,duration:1.44,ease:"power2.inOut"},5.62);
+tl.to("#board",{scale:1,x:0,y:0,duration:1.4,ease:"sine.inOut"},7.98);
+tl.fromTo("#sweep",{opacity:0},{opacity:1,duration:.24},.86);
+tl.fromTo("#sweep",{x:0},{x:1220,duration:5.22,ease:"none"},1.1);
+tl.to("#sweep",{opacity:0,duration:.22},6.32);
+tl.fromTo("#bracket",{opacity:0,scaleX:.05},{opacity:1,scaleX:1,duration:.55,ease:"power2.out"},6.4);
+tl.fromTo("#board h1",{opacity:0,y:44},{opacity:1,y:0,duration:.64},.45);
 tl.fromTo("#bar1",{scaleX:0},{scaleX:1,duration:1.89,ease:"none"},1.1);
 tl.fromTo("#bar2",{scaleX:0},{scaleX:1,duration:4.77,ease:"none"},1.55);
 tl.fromTo("#focus",{opacity:0,scale:1.1},{opacity:1,scale:1,duration:.55},6.35);

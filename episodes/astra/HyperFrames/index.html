@@ -29,4 +29,12 @@
 <div id="compare" class="clip" data-track-kind="graphics" data-composition-id="compare" data-composition-src="compositions/compare.html" data-start="84" data-duration="10" data-width="1920" data-height="1080" data-track-index="2"></div>
 <div id="cost" class="clip" data-track-kind="graphics" data-composition-id="cost" data-composition-src="compositions/cost.html" data-start="94" data-duration="10" data-width="1920" data-height="1080" data-track-index="1"></div>
 <audio class="clip" id="sfx-price" src="assets/price.wav" data-start="94" data-duration="10" data-volume="0.55" data-media-start="0" data-track-index="4"></audio>
-</div><script>window.__timelines=window.__timelines||{};window.__timelines.main=gsap.timeline({paused:true});</script></body></html>
+</div><script>window.__timelines=window.__timelines||{};const ride=gsap.timeline({paused:true});
+// Editorial reframing only. The 3D tracking shot is in Blender/overhead.blend.
+ride.fromTo("#arrival",{scale:1.15,x:-90,y:20},{scale:1,x:0,y:0,duration:7.3,ease:"sine.inOut"},45);
+ride.fromTo("#boarding",{scale:1.002,x:0,y:0},{scale:1.092,x:-23,y:-12,duration:4.5,ease:"sine.inOut"},55);
+ride.fromTo("#shinjuku",{scale:1.15,x:9,y:26},{scale:1.002,x:0,y:0,duration:3.74,ease:"power1.inOut"},59.5);
+ride.fromTo("#window-view",{scale:1.012,x:-6,y:2},{scale:1.16,x:92,y:39,duration:6.64,ease:"sine.inOut"},63.5);
+ride.to("#window-view",{scale:1.055,x:15,y:7,duration:4.86,ease:"sine.inOut"},70.14);
+ride.fromTo("#yoyogi",{scale:1.002,x:0,y:0},{scale:1.13,x:-9,y:45,duration:5.6,ease:"sine.inOut"},75);
+ride.to({},{duration:.01},103.99);window.__timelines.main=ride;</script></body></html>

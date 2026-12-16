@@ -1,22 +1,37 @@
-<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#070b15;color:#f4f8ff;font-family:Arial,sans-serif}
-#board{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#162b43,transparent 74%),#070e19;padding:128px 165px}
-#board header{font-size:38px;letter-spacing:5px;color:#77ebdd;font-weight:bold}
-#board h1{font-size:82px;margin:38px 0 94px;letter-spacing:-2px}
-.row{height:112px;display:flex;align-items:center;font-size:40px;font-weight:bold;margin-top:30px}
-.lane{position:relative;width:1220px;background:#233448;border-radius:14px;height:74px;margin-left:auto}
-.bar{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#378df2,#83c6ff);border-radius:14px;transform-origin:left}
-#bar1{width:36.207%}#bar2{left:8.621%;width:91.379%;background:linear-gradient(90deg,#34c39d,#82f6d1)}
-#focus{position:absolute;left:640px;top:378px;width:336px;height:306px;border:3px solid #c6ffe6;background:#8cffe31a;border-radius:19px;box-shadow:0 0 44px #69ffed25}
-#stat{color:#84f8da;font-size:88px;margin-top:90px;font-weight:700}
-#board footer{font-size:29px;letter-spacing:1px;color:#b4c8dc;margin-top:14px}
-#board h1{margin-bottom:40px}#num{font:bold 210px Arial;color:#81f7d5;letter-spacing:-9px}#bill{font-size:44px;color:#e8f2ff;margin-top:40px}#board footer{margin-top:43px}</style>
-<div id="root" data-composition-id="cost" data-width="1920" data-height="1080" data-duration="10">
-<div id="board"><header>YOMI　/　API · USD</header><h1 data-var-text="costTitle">真人口播试剪</h1><div id="num" data-var-text="bill">$2.01</div><div id="bill">2,885,453 tokens　·　剪出 26 秒样片</div><footer>按本次缓存用量估算　 /　仅含这一轮试剪</footer></div>
-</div>
+<template><style>
+#root{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 73% 45%,#163451,#080e1a 65%);color:#f4f8ff;font-family:Arial,sans-serif;perspective:1900px}
+#cost-stage{position:absolute;inset:0;transform-style:preserve-3d}
+#readout{position:absolute;left:145px;top:170px}
+#readout header{font-size:34px;color:#98dbff;font-weight:bold;letter-spacing:5px}
+#readout h1{font-size:76px;letter-spacing:-2px;margin:58px 0 15px}
+#num{font:700 201px/1.15 Arial;letter-spacing:-9px;color:#81f7d5}
+#bill{font-size:42px;margin-top:48px;padding-top:37px;border-top:1px solid #7791a8}
+#readout footer{font-size:32px;color:#b1c6da;margin-top:24px}
+#dial{position:absolute;left:1010px;top:145px;width:780px;height:780px;transform-style:preserve-3d}
+#dial svg{position:absolute;inset:0;overflow:visible}
+#dial .disc{border-radius:50%;background:radial-gradient(circle,#0b1725 39%,#0b2535 65%,transparent 66%);box-shadow:0 16px 120px #02121f77}
+#fraction{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#a6d1e6;font-size:33px;font-weight:500}
+#fraction strong{color:#e3fff5;font:700 108px/1.03 Arial;letter-spacing:-6px}
+#fraction small{font-size:30px;letter-spacing:2px;color:#79e6c6}
+#arcFill{filter:drop-shadow(0 0 11px #52f3d359)}
+</style>
+<div id="root" data-composition-id="cost" data-width="1920" data-height="1080" data-duration="10"><div id="cost-stage">
+<div id="readout"><header>YOMI　/　API · USD</header><h1 data-var-text="costTitle">真人口播试剪</h1><div id="num" data-var-text="bill">$2.01</div><div id="bill">2,885,453 tokens　·　26 秒样片</div><footer>按 API 单价估算，仅含这一轮试剪</footer></div>
+<div id="dial">
+<svg class="disc" viewBox="0 0 780 780" fill="none"><circle cx="390" cy="390" r="348" stroke="#385671" stroke-width="2"/><circle cx="390" cy="390" r="273" stroke="#537e98"/><circle cx="390" cy="390" r="253" stroke="#254258" stroke-width="9" stroke-dasharray="1 6.9482"/></svg>
+<svg id="ticks" viewBox="0 0 780 780" fill="none"><circle cx="390" cy="390" r="366" stroke="#7f9eb6" stroke-width="12" stroke-dasharray="2.4 16.7637"/><circle cx="390" cy="390" r="366" stroke="#d8edfa" stroke-width="29" stroke-dasharray="3.2 188.437"/></svg>
+<svg id="meter" viewBox="0 0 780 780" fill="none"><g transform="rotate(-90 390 390)"><circle cx="390" cy="390" r="309" stroke="#42678d" stroke-width="36"/><circle id="arcFill" cx="390" cy="390" r="309" stroke="#70f2c7" stroke-width="36" stroke-dasharray="1941.504 1941.504" stroke-dashoffset="1941.504"/></g></svg>
+<div id="fraction"><span>缓存输入占总用量</span><strong>97.5%</strong><small>2,813,958 tokens</small></div></div></div></div>
 <script>
 (()=>{const tl=gsap.timeline({paused:true});
-tl.fromTo("#num",{opacity:0,y:70},{opacity:1,y:0,duration:.81,ease:"power3.out"},.4);
-tl.fromTo("#bill, #board footer",{opacity:0,y:25},{opacity:1,y:0,duration:.55,stagger:.3},1.6);
-tl.fromTo("#num",{scale:1},{scale:1.05,duration:9.9,ease:"sine.inOut"},0);
+tl.fromTo("#readout",{x:360,z:270},{x:0,z:0,duration:2.12,ease:"power2.inOut"},1.05);
+tl.fromTo("#num",{opacity:0,y:45},{opacity:1,y:0,duration:.63,ease:"power2.out"},.28);
+tl.fromTo("#bill, #readout footer",{opacity:0,y:32},{opacity:1,y:0,duration:.58,stagger:.18},1.48);
+tl.fromTo("#dial",{opacity:0,x:210,z:-280,rotationX:68,rotationY:-34},{opacity:1,x:0,z:0,rotationX:0,rotationY:0,duration:2.27,ease:"power2.out"},1.86);
+tl.fromTo("#ticks",{rotation:-79,z:35},{rotation:0,z:0,duration:4.4,ease:"power2.out"},1.86);
+tl.fromTo("#arcFill",{strokeDashoffset:1941.504},{strokeDashoffset:1941.504*(1-2813958/2885453),duration:2.8,ease:"power2.inOut"},2.55);
+tl.fromTo("#fraction",{opacity:0,z:85},{opacity:1,z:0,duration:.87,ease:"power2.out"},4.16);
+tl.fromTo("#cost-stage",{scale:1,x:0},{scale:1.095,x:-24,duration:2.3,ease:"sine.inOut"},4.45);
+tl.to("#cost-stage",{scale:1,x:0,duration:1.64,ease:"sine.inOut"},7.16);
 tl.to({},{duration:.01},9.99);window.__timelines=window.__timelines||{};window.__timelines["cost"]=tl;})();
 </script></template>

@@ -11,7 +11,7 @@ description: 用于 Yomi 的口播教程剪辑。把实拍、录屏、可编辑�
 - 对齐录屏时从鼠标移近前留到结果可辨认，压缩过长等待。真人画面开始缩小时同步露出动画，数字停稳后给观众阅读时间。为补录列出缺失镜头，不编造产品界面。
 
 ## 修改工程
-- 练习时间线按秒计。8 秒 links 的文字和模型名可通过变量修改。compositions/links.html 中三个 beat 是局部时间。要改单次音效落点，先在 Sources/links/sound.py 中改相应起音，重新生成并替换 assets/links.wav，避免移动整个混音。30 秒 swarm 修改数据时同步重算条形和重叠，94 秒 cost 改价格时同步改用量及范围。
+- 练习时间线按秒计。8 秒 links 的文字和模型名可通过变量修改。compositions/links.html 中三个 beat 是局部时间。poses 的 x、y、z 和三个旋转角控制每次运镜。修改节奏时，卡片入场、淡出、导线、光点、音效和相机都要跟着改。最终检查 14.42 秒全景。要改单次音效落点，先在 Sources/links/sound.py 中改相应起音，重新生成并替换 assets/links.wav，避免移动整个混音。30 秒 swarm 修改数据时同步重算条形和重叠，94 秒 cost 改价格时同步改用量及范围。
 - 45 秒 arrival 为十秒无声进站画面，声音来自独立 sfx-arrival。更换 A 版请一起换成 arrival-A.wav。55 秒 boarding 固定。局部替换时只改目标标签的 src，保留后续镜头时间。素材路径相对工程。要改列车位置或相机，回到 Blender 源工程。
 - 每个视频、声音和组合要有稳定 id、data-start、data-duration、data-track-index。素材按来源时间用 data-media-start 裁切，注意音频只用一份。新动画使用可定位的暂停时间线，正确注册 window.__timelines。不要用整片扁平视频覆盖原有图层。
 

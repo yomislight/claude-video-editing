@@ -8,10 +8,10 @@
 
 解壓後用 Codex 打開整個資料夾。第一次練習可以直接貼這句話。
 
-> 請先讀 skills/yomi-hyperframes/SKILL.md，在 HyperFrames 目錄啟動本機預覽。把時間線拉到第 8 秒，帶我改三張卡片的出場時間。再看第 45 秒的進站鏡頭，只換這十秒，讓後面的開門時間保持不變。
+> 請先讀 skills/yomi-hyperframes/SKILL.md，在 HyperFrames 目錄啟動本機預覽。把時間線拉到第 8 秒，帶我調整鏡頭在 Codex 卡片前停留的位置。再看第 45 秒的進站鏡頭，只換這十秒，讓後面的開門時間保持不變。
 
 - [口播剪輯 Skill](skills/yomi-hyperframes/SKILL.md)　先對稿、保留操作結果，再接圖文和音效。104 秒的練習時間線可以直接打開編輯。
-- [Blender 動畫 Skill](skills/yomi-blender/SKILL.md)　六個工程含貼圖。試著讓列車晚兩秒停穩，行人的動作保持原來的時間。
+- [Blender 動畫 Skill](skills/yomi-blender/SKILL.md)　六個工程含貼圖。第 40 秒可看到攝影機從車頭繞到側面再升高。試著讓列車晚兩秒停穩，行人的動作保持原來的時間。
 - [延後列車腳本](episodes/astra/Blender/delay_train.py)　從 train-A 建立練習副本，再用 train-B 對照。資料包還附有不必重新渲染的鏡頭和獨立聲軌。
 
 請用上面的完整資料包跟做。GitHub 綠色 Code 按鈕下載的原始碼不含大型素材。軟體、AI 訂閱及硬體需求依你使用的環境而定。
